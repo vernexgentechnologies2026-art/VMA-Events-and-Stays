@@ -50,13 +50,13 @@ function Hero() {
       </motion.div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-emerald/85 via-emerald/45 to-black/20" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-emerald/80 via-transparent to-black/40" />
-      <div className="container-wide pb-32 pt-36">
+      <div className="container-wide pb-24 pt-36">
         <motion.p {...a(0.2)} className="eyebrow flex items-center gap-4 text-white/90">
           {site.shortName} Events &amp; Stays <span className="h-px w-14 bg-champagne" aria-hidden="true" />
         </motion.p>
-        <motion.h1 {...a(0.4)} className="mt-6 max-w-3xl text-balance text-[2.5rem] leading-[1.06] tracking-[-0.015em] text-white sm:text-6xl lg:text-[4.6rem]">
+        <motion.h1 {...a(0.4)} className="mt-6 max-w-3xl text-balance text-[2.6rem] leading-[1.08] text-white sm:text-6xl lg:text-[4.4rem]">
           Extraordinary Spaces. <br className="hidden sm:block" />
-          <em className="text-gold">Unforgettable Moments.</em>
+          Unforgettable Moments.
         </motion.h1>
         <motion.p {...a(0.65)} className="mt-6 max-w-md text-base text-white/85 md:text-lg">
           Discover exceptional destinations for celebrations, getaways, and meaningful moments.
@@ -66,19 +66,7 @@ function Hero() {
           <LinkButton to="/contact" variant="outline">Enquire Now</LinkButton>
         </motion.div>
       </div>
-      <nav aria-label="Properties" className="absolute inset-x-0 bottom-0 hidden border-t border-white/15 bg-emerald/40 backdrop-blur-sm md:block">
-        <ul className="container-wide flex divide-x divide-white/15">
-          {properties.map((p) => (
-            <li key={p.slug} className="flex-1 first:pl-0">
-              <Link to={p.path} className="group flex items-center justify-between px-6 py-4 text-sm text-white/85 transition-colors hover:text-gold first:pl-0">
-                <span><span className="eyebrow mr-3 !text-[0.6rem] text-champagne">{p.shortName}</span>{p.name}</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <a href="#properties" aria-label="Scroll to properties" className="absolute bottom-24 right-10 hidden flex-col items-center gap-2 text-white/70 hover:text-gold md:flex">
+      <a href="#properties" aria-label="Scroll to properties" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/70 hover:text-gold md:flex">
         <span className="eyebrow !text-[0.6rem]">Scroll</span>
         <ChevronDown className="h-5 w-5 animate-bounce" strokeWidth={1.2} />
       </a>
@@ -97,8 +85,8 @@ export default function Home() {
       <section id="properties" className="scroll-mt-16 bg-ivory py-20 md:py-28">
         <div className="container-wide">
           <SectionHeading eyebrow="Our Properties" title="Three Destinations. Endless Possibilities." />
-          <div className="mt-12 grid gap-5 md:mt-16 lg:grid-cols-12 lg:gap-6">
-            {properties.map((p, i) => <PropertyCard key={p.slug} property={p} index={i} feature={i === 0} />)}
+          <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3 lg:gap-8">
+            {properties.map((p, i) => <PropertyCard key={p.slug} property={p} index={i} />)}
           </div>
         </div>
       </section>
