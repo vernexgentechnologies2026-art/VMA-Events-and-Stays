@@ -12,6 +12,11 @@ export interface GalleryItem {
 export const galleryCategories: ('All' | GalleryCategory)[] = ['All', 'VMA Hall', 'VMA Farmhouse', 'VMA ECR Villa', 'Celebrations', 'Architecture']
 
 export const galleryItems: GalleryItem[] = [
+  { key: 'realVillaPoolNight', alt: 'VMA ECR Villa garden and pool lit up at night', categories: ['VMA ECR Villa'], aspect: 'landscape' },
+  { key: 'realHallEntrance', alt: 'VMA Hall entrance with decorated elephant statues', categories: ['VMA Hall', 'Architecture'], aspect: 'landscape' },
+  { key: 'realVillaPoolDay', alt: 'VMA ECR Villa pool and lawn among coconut palms', categories: ['VMA ECR Villa', 'Architecture'], aspect: 'landscape' },
+  { key: 'realHallInterior', alt: 'Inside VMA Hall — stage and banquet seating', categories: ['VMA Hall'], aspect: 'landscape' },
+  { key: 'realVillaTerraceDusk', alt: 'VMA ECR Villa rooftop terrace and gazebo at dusk', categories: ['VMA ECR Villa'], aspect: 'landscape' },
   { key: 'hallBallroom', alt: 'Grand banquet hall with chandeliers and round tables', categories: ['VMA Hall'], aspect: 'landscape' },
   { key: 'farmTropicalPool', alt: 'Swimming pool surrounded by tropical greenery', categories: ['VMA Farmhouse'], aspect: 'landscape' },
   { key: 'villaModern', alt: 'Contemporary white villa with pool', categories: ['VMA ECR Villa', 'Architecture'], aspect: 'landscape' },
@@ -33,9 +38,9 @@ export const galleryItems: GalleryItem[] = [
 ]
 
 export const homeGallery: { key: PhotoKey; alt: string }[] = [
-  { key: 'hallTableLong', alt: 'Banquet table with elegant place settings' },
-  { key: 'farmOceanPool', alt: 'Resort-style pool with palms' },
-  { key: 'villaDusk', alt: 'Modern villa glowing at dusk' },
+  { key: 'realVillaTerraceDusk', alt: 'VMA ECR Villa rooftop terrace and gazebo at dusk' },
   { key: 'weddingBouquet', alt: 'Wedding bouquet' },
+  { key: 'farmOceanPool', alt: 'Resort-style pool with palms' },
+  { key: 'realVillaPoolDay', alt: 'VMA ECR Villa pool and lawn among coconut palms' },
   { key: 'farmLawn', alt: 'Outdoor celebration lawn' },
 ]

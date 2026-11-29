@@ -54,7 +54,7 @@ export const properties: Property[] = [
     heroTitle: 'Where Grand Celebrations Come to Life',
     heroText: 'A magnificent hall for weddings, receptions and the milestones your family will talk about for years.',
     hero: 'hallBallroom',
-    cardImage: 'hallBallroom',
+    cardImage: 'realHallEntrance',
     intro: {
       title: 'A Hall Made for Grand Occasions',
       body: [
@@ -90,7 +90,7 @@ export const properties: Property[] = [
       { label: 'Bridal rooms', icon: 'door', confirmed: false },
       { label: 'Air conditioning', icon: 'snowflake', confirmed: false },
     ],
-    gallery: ['hallBallroom', 'hallBanquet', 'hallTable', 'hallTableLong', 'hallFloralAisle', 'weddingGazebo'],
+    gallery: ['realHallEntrance', 'realHallInterior', 'hallBallroom', 'hallBanquet', 'hallTable', 'hallTableLong', 'hallFloralAisle', 'weddingGazebo'],
     location: {
       area: 'Tamil Nadu',
       text: 'Exact address, landmarks and directions will be added here. Please contact us for the precise location.',
@@ -197,7 +197,7 @@ export const properties: Property[] = [
     heroTitle: 'Modern Luxury on East Coast Road',
     heroText: 'A contemporary villa for premium stays, private gatherings and weekends that feel like a true escape.',
     hero: 'villaModern',
-    cardImage: 'villaTerrace',
+    cardImage: 'realVillaPoolDay',
     intro: {
       title: 'A Villa Designed for Unhurried Stays',
       body: [
@@ -244,7 +244,7 @@ export const properties: Property[] = [
       { label: 'Parking', icon: 'car', confirmed: false },
       { label: 'Kitchen', icon: 'utensils', confirmed: false },
     ],
-    gallery: ['villaModern', 'villaTerrace', 'villaWhitePool', 'villaDusk', 'villaBedroom', 'villaBedroom2', 'villaLiving', 'villaLiving2', 'villaBath', 'villaDeck'],
+    gallery: ['realVillaPoolDay', 'realVillaPoolNight', 'realVillaTerraceDusk', 'villaModern', 'villaTerrace', 'villaWhitePool', 'villaDusk', 'villaBedroom', 'villaBedroom2', 'villaLiving', 'villaLiving2', 'villaBath', 'villaDeck'],
     guestInfo: [
       'Check-in and check-out timings will be confirmed.',
       'Guest policies, ID requirements and house rules will be shared on booking.',

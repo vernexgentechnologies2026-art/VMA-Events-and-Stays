@@ -46,7 +46,7 @@ function Hero() {
         animate={{ scale: 1 }}
         transition={{ duration: 2.4, ease: 'easeOut' }}
       >
-        <SmartImage name="weddingGazebo" alt="Elegant outdoor wedding pavilion with floral décor surrounded by greenery" w={1920} eager sizes="100vw" className="h-full" />
+        <SmartImage name="realVillaPoolNight" alt="VMA ECR Villa — landscaped garden and pool lit up at night" w={1920} eager sizes="100vw" className="h-full" position="center 60%" />
       </motion.div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-emerald/85 via-emerald/45 to-black/20" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-emerald/80 via-transparent to-black/40" />
@@ -97,7 +97,7 @@ export default function Home() {
         </svg>
         <div className="container-wide grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <Reveal>
-            <SmartImage name="hallFloralAisle" alt="Floral wedding aisle lined with gold chairs" w={1100} sizes="(min-width:1024px) 55vw, 100vw" className="aspect-[4/3] rounded-[28px_6px_28px_6px]" position="center 60%" />
+            <SmartImage name="realHallInterior" alt="Inside VMA Hall — stage, marble floor and banquet seating" w={1100} sizes="(min-width:1024px) 55vw, 100vw" className="aspect-[4/3] rounded-[28px_6px_28px_6px]" />
           </Reveal>
           <Reveal delay={0.15}>
             <p className="eyebrow flex items-center gap-4 text-forest">About {site.name}<span className="h-px w-10 bg-champagne" aria-hidden="true" /></p>

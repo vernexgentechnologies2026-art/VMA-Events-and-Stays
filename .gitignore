@@ -3,3 +3,6 @@ dist
 *.log
 .env
 .env.*
+
+# Raw client photo originals (optimized copies live in public/photos)
+Asset Photos/

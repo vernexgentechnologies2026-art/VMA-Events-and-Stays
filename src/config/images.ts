@@ -1,14 +1,27 @@
 /**
  * Centralised image library.
- * These are temporary placeholder photographs (Unsplash). Replace the ids / URLs with
- * the client's own photography; every page reads from this file.
+ * Values are either an Unsplash photo id (temporary placeholder) or `local:<name>` for the
+ * client's own photography, served from /public/photos as <name>-800.webp and <name>-1600.webp.
+ * Every page reads from this file.
  * Components fall back to a branded placeholder if an image fails to load.
  */
 const u = (id: string) => `https://images.unsplash.com/photo-${id}`
 
-export const img = (id: string, w = 1200, q = 75) => `${u(id)}?auto=format&fit=crop&w=${w}&q=${q}`
+const LOCAL = 'local:'
+const LOCAL_WIDTHS = [800, 1600] as const
+const localSrc = (name: string, w: number) =>
+  `/photos/${name}-${w <= LOCAL_WIDTHS[0] ? LOCAL_WIDTHS[0] : LOCAL_WIDTHS[1]}.webp`
+
+export const img = (id: string, w = 1200, q = 75) =>
+  id.startsWith(LOCAL) ? localSrc(id.slice(LOCAL.length), w) : `${u(id)}?auto=format&fit=crop&w=${w}&q=${q}`
 
 export const photos = {
+  // Client's own photography
+  realHallInterior: 'local:hall-interior',
+  realHallEntrance: 'local:hall-entrance',
+  realVillaPoolDay: 'local:villa-pool-day',
+  realVillaTerraceDusk: 'local:villa-terrace-dusk',
+  realVillaPoolNight: 'local:villa-pool-night',
   // Hall & celebrations
   hallBallroom: '1519167758481-83f550bb49b3',
   hallBanquet: '1464366400600-7168b8af9bc3',
@@ -44,3 +57,13 @@ export const photos = {
 
 export type PhotoKey = keyof typeof photos
 export const photo = (key: PhotoKey, w = 1200, q = 75) => img(photos[key], w, q)
+
+/** srcSet string for the given widths (local photos use their two pre-sized files). */
+export const photoSrcSet = (key: PhotoKey, widths: number[]) => {
+  const id: string = photos[key]
+  if (id.startsWith(LOCAL)) {
+    const name = id.slice(LOCAL.length)
+    return LOCAL_WIDTHS.map((n) => `${localSrc(name, n)} ${n}w`).join(', ')
+  }
+  return widths.map((n) => `${img(id, n)} ${n}w`).join(', ')
+}

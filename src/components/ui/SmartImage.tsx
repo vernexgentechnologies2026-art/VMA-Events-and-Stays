@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { photo, type PhotoKey } from '../../config/images'
+import { photo, photoSrcSet, type PhotoKey } from '../../config/images'
 import { Lotus } from './Logo'
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
 export function SmartImage({ name, alt, w = 1200, className = '', imgClassName = '', eager, sizes, position }: Props) {
   const [failed, setFailed] = useState(false)
   const widths = [Math.round(w / 2), w, Math.round(w * 1.6)].filter((n) => n >= 320)
-  const srcSet = widths.map((n) => `${photo(name, n)} ${n}w`).join(', ')
+  const srcSet = photoSrcSet(name, widths)
 
   if (failed) {
     return (
