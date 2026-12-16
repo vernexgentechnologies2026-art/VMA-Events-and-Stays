@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -6,7 +7,7 @@ import { CheckCircle2, Loader2 } from 'lucide-react'
 import { Button, LinkButton } from './Button'
 import { properties } from '../../data/properties'
 import { site } from '../../config/site'
-import { enquiryToMessage, submitEnquiry, type EnquiryPayload } from '../../services/enquiry'
+import { enquiryToMessage, hasEndpoint, submitEnquiry, type EnquiryPayload } from '../../services/enquiry'
 import { whatsappLink } from '../../lib/whatsapp'
 
 const today = () => {
@@ -39,7 +40,7 @@ type FormValues = z.infer<typeof schema>
 const field = 'w-full border border-emerald/20 bg-white px-4 py-3 text-[0.95rem] text-charcoal placeholder:text-charcoal/40 transition-colors focus:border-champagne focus:outline-none focus:ring-2 focus:ring-champagne/30 aria-[invalid=true]:border-red-700/70'
 const labelCls = 'mb-1.5 block text-[0.7rem] font-medium uppercase tracking-[0.16em] text-forest'
 
-type State = { kind: 'idle' } | { kind: 'unconfigured'; payload: EnquiryPayload } | { kind: 'sent' } | { kind: 'error'; message: string }
+type State = { kind: 'idle' } | { kind: 'whatsapp'; url: string } | { kind: 'sent' } | { kind: 'error'; message: string }
 
 export function EnquiryForm({ defaultProperty = '' }: { defaultProperty?: string }) {
   const [state, setState] = useState<State>({ kind: 'idle' })
@@ -52,12 +53,20 @@ export function EnquiryForm({ defaultProperty = '' }: { defaultProperty?: string
       fullName: v.fullName, phone: v.phone, email: v.email, property: v.property, occasion: v.occasion, date: v.date,
       guests: v.guests ? Number(v.guests) : undefined, message: v.message || undefined,
     }
+    // No backend: hand the enquiry to WhatsApp straight from the click, so the browser does not block it.
+    if (!hasEndpoint) {
+      const url = whatsappLink(enquiryToMessage(payload))
+      const tab = window.open(url, '_blank')
+      if (tab) tab.opener = null
+      else window.location.assign(url)
+      setState({ kind: 'whatsapp', url })
+      return
+    }
     const res = await submitEnquiry(payload)
     if (res.status === 'sent') {
       setState({ kind: 'sent' })
       reset()
-    } else if (res.status === 'unconfigured') setState({ kind: 'unconfigured', payload })
-    else setState({ kind: 'error', message: res.message })
+    } else setState({ kind: 'error', message: res.message })
   }
 
   if (state.kind === 'sent') {
@@ -71,25 +80,19 @@ export function EnquiryForm({ defaultProperty = '' }: { defaultProperty?: string
     )
   }
 
-  if (state.kind === 'unconfigured') {
-    const msg = enquiryToMessage(state.payload)
+  if (state.kind === 'whatsapp') {
     return (
       <div role="status" className="border border-champagne/50 bg-white p-8">
-        <h3 className="text-2xl text-emerald">Your enquiry is ready to send</h3>
+        <h3 className="text-2xl text-emerald">One last step: press send in WhatsApp</h3>
         <p className="mt-3 text-charcoal/75">
-          Online enquiry delivery is not connected yet, so your details have <strong>not</strong> been submitted. To reach our team now, send
-          them in one tap through WhatsApp or email.
+          We have filled in your message. Your enquiry reaches us only after you send it in WhatsApp.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <LinkButton to={whatsappLink(msg)} external>Send via WhatsApp</LinkButton>
-          <LinkButton
-            to={`mailto:${site.email}?subject=${encodeURIComponent(`Enquiry — ${state.payload.property}`)}&body=${encodeURIComponent(msg)}`}
-            external
-            variant="outline-dark"
-          >
-            Send via Email
-          </LinkButton>
+          <LinkButton to={state.url} external>Open WhatsApp again</LinkButton>
         </div>
+        <p className="mt-4 text-sm text-charcoal/70">
+          No WhatsApp? Call us on <a href={site.phoneHref} className="text-forest underline underline-offset-4">{site.phone}</a>.
+        </p>
         <button type="button" onClick={() => setState({ kind: 'idle' })} className="mt-5 text-sm text-forest underline underline-offset-4">
           Edit my details
         </button>
@@ -150,8 +153,11 @@ export function EnquiryForm({ defaultProperty = '' }: { defaultProperty?: string
       </div>
       {state.kind === 'error' && <p role="alert" className="text-sm text-red-800">{state.message}</p>}
       <Button type="submit" disabled={isSubmitting} arrow={!isSubmitting} className="w-full sm:w-auto">
-        {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending…</> : 'Send Enquiry'}
+        {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending…</> : hasEndpoint ? 'Send Enquiry' : 'Send on WhatsApp'}
       </Button>
+      <p className="text-xs text-charcoal/60">
+        By sending, you agree to our <Link to="/privacy" className="underline underline-offset-4 hover:text-forest">Privacy Policy</Link>.
+      </p>
     </form>
   )
 }

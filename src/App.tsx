@@ -12,6 +12,7 @@ const Farmhouse = lazy(() => import('./pages/Farmhouse'))
 const Villa = lazy(() => import('./pages/Villa'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Legal = lazy(() => import('./pages/Legal'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 /** Scroll to top on navigation, or to the #anchor when one is present. */
@@ -49,6 +50,8 @@ export default function App() {
             <Route path="/properties/ecr-villa" element={<Villa />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Legal page="privacy" />} />
+            <Route path="/terms" element={<Legal page="terms" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

@@ -46,6 +46,7 @@ npm run deploy     # build and publish
 | `/properties/ecr-villa` | VMA ECR Villa |
 | `/gallery` | Gallery (category filters + lightbox) |
 | `/contact` | Contact & enquiry form |
+| `/privacy`, `/terms` | Privacy Policy, Terms & Conditions |
 | `*` | 404 |
 
 ## Project structure
@@ -75,7 +76,7 @@ Everything the client is likely to change lives in a few files:
 
 ## Enquiry form
 
-No backend is connected yet, so the form never claims an enquiry was delivered. After validation it offers to send the details via WhatsApp or email.
+No backend is connected, so pressing send opens WhatsApp with the enquiry filled in. The visitor still has to send the message there.
 
 To connect a backend (Supabase function, email service, booking API), set an endpoint and the form will POST the enquiry as JSON:
 
@@ -106,6 +107,6 @@ Typography: Playfair Display (headings) and Inter (body).
 - [ ] Confirm property details (capacity, amenities, timings, policies)
 - [ ] Set real email, location, social links and map embed in `src/config/site.ts`
 - [ ] Replace placeholder testimonials
-- [ ] Add Privacy Policy and Terms pages (footer links currently point to Contact)
+- [ ] Have the client approve the Privacy Policy and Terms (`src/pages/Legal.tsx`)
 - [ ] Connect the enquiry endpoint
 - [ ] Set the real domain in `src/config/site.ts`, `index.html`, and `public/sitemap.xml` / `robots.txt`

@@ -1,10 +1,8 @@
 /**
- * Enquiry service abstraction.
+ * Enquiry delivery.
  *
- * No backend is connected yet. When VITE_ENQUIRY_ENDPOINT is set (e.g. a Supabase edge
- * function, serverless email handler or booking API), enquiries are POSTed there as JSON.
- * Without it, `submitEnquiry` returns `{ status: 'unconfigured' }` and the UI must NOT
- * claim delivery — it offers WhatsApp / email hand-off instead.
+ * No backend is connected, so the form hands the enquiry to WhatsApp. If VITE_ENQUIRY_ENDPOINT
+ * is set, enquiries are POSTed there as JSON instead.
  */
 export interface EnquiryPayload {
   fullName: string
@@ -19,18 +17,15 @@ export interface EnquiryPayload {
 
 export type EnquiryResult =
   | { status: 'sent' }
-  | { status: 'unconfigured' }
   | { status: 'error'; message: string }
 
 const endpoint = import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined
 
+export const hasEndpoint = Boolean(endpoint)
+
 export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquiryResult> {
-  if (!endpoint) {
-    await new Promise((r) => setTimeout(r, 600))
-    return { status: 'unconfigured' }
-  }
   try {
-    const res = await fetch(endpoint, {
+    const res = await fetch(endpoint!, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),

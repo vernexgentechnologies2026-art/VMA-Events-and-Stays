@@ -68,9 +68,9 @@ export function Footer() {
         <div className="container-wide flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/55 sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name}. All Rights Reserved.</p>
           <p className="flex items-center gap-4">
-            <Link to="/contact" className="hover:text-gold">Privacy Policy</Link>
+            <Link to="/privacy" className="hover:text-gold">Privacy Policy</Link>
             <span aria-hidden="true" className="h-3 w-px bg-white/25" />
-            <Link to="/contact" className="hover:text-gold">Terms &amp; Conditions</Link>
+            <Link to="/terms" className="hover:text-gold">Terms &amp; Conditions</Link>
           </p>
         </div>
       </div>
