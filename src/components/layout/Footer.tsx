@@ -67,6 +67,10 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-wide flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/55 sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name}. All Rights Reserved.</p>
+          <p>
+            Designed &amp; developed by{' '}
+            <a href="https://vernexgentech.in" target="_blank" rel="noopener" className="text-champagne hover:text-gold">Vernex Gen Technologies</a>
+          </p>
           <p className="flex items-center gap-4">
             <Link to="/privacy" className="hover:text-gold">Privacy Policy</Link>
             <span aria-hidden="true" className="h-3 w-px bg-white/25" />
