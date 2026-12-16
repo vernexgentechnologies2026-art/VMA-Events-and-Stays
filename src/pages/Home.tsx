@@ -97,7 +97,7 @@ export default function Home() {
         </svg>
         <div className="container-wide grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <Reveal>
-            <SmartImage name="realHallInterior" alt="Inside VMA Hall — stage, marble floor and banquet seating" w={1100} sizes="(min-width:1024px) 55vw, 100vw" className="aspect-[4/3] rounded-[28px_6px_28px_6px]" />
+            <SmartImage name="realHallSeating" alt="Inside VMA Hall — seating facing the decorated stage" w={1100} sizes="(min-width:1024px) 55vw, 100vw" className="aspect-[4/3] rounded-[28px_6px_28px_6px]" />
           </Reveal>
           <Reveal delay={0.15}>
             <p className="eyebrow flex items-center gap-4 text-forest">About {site.name}<span className="h-px w-10 bg-champagne" aria-hidden="true" /></p>

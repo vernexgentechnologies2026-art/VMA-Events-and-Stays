@@ -1,13 +1,13 @@
 import {
   Users, Ruler, Car, Utensils, Snowflake, DoorOpen, Sparkles, Waves, Bed, Clock, Home, Leaf, Trees, Sofa, Sun,
-  Landmark, Wine, Flower2, Bell, type LucideIcon,
+  Landmark, Wine, Flower2, Bell, ArrowUpDown, type LucideIcon,
 } from 'lucide-react'
 import type { SVGProps } from 'react'
 
 const map: Record<string, LucideIcon> = {
   users: Users, ruler: Ruler, car: Car, utensils: Utensils, snowflake: Snowflake, door: DoorOpen,
   sparkles: Sparkles, waves: Waves, bed: Bed, clock: Clock, home: Home, leaf: Leaf, trees: Trees,
-  sofa: Sofa, sun: Sun, landmark: Landmark, wine: Wine, flower: Flower2, bell: Bell,
+  sofa: Sofa, sun: Sun, landmark: Landmark, wine: Wine, flower: Flower2, bell: Bell, lift: ArrowUpDown,
 }
 
 export function Icon({ name, ...props }: { name: string; className?: string; strokeWidth?: number; size?: number }) {

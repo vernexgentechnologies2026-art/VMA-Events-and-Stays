@@ -17,17 +17,30 @@ export const img = (id: string, w = 1200, q = 75) =>
 
 export const photos = {
   // Client's own photography
-  realHallInterior: 'local:hall-interior',
-  realHallEntrance: 'local:hall-entrance',
+  realHallFront: 'local:hall-front',
+  realHallEntrance: 'local:hall-entrance-elephants',
+  realHallStage: 'local:hall-stage',
+  realHallSeating: 'local:hall-seating',
+  realHallDining: 'local:hall-dining',
+  realHallChandelier: 'local:hall-chandelier',
+  realHallKolam: 'local:hall-kolam',
+  realHallOfferings: 'local:hall-offerings',
+  realHallLift: 'local:hall-lift',
   realVillaPoolDay: 'local:villa-pool-day',
   realVillaTerraceDusk: 'local:villa-terrace-dusk',
   realVillaPoolNight: 'local:villa-pool-night',
-  // Hall & celebrations
-  hallBallroom: '1519167758481-83f550bb49b3',
-  hallBanquet: '1464366400600-7168b8af9bc3',
-  hallTable: '1511795409834-ef04bbd61622',
-  hallTableLong: '1519225421980-715cb0215aed',
-  hallFloralAisle: '1469371670807-013ccf25f16a',
+  realVillaAerial: 'local:villa-aerial',
+  realVillaHousePool: 'local:villa-house-pool',
+  realVillaPoolEvening: 'local:villa-pool-evening',
+  realVillaExterior: 'local:villa-exterior',
+  realVillaGardenPath: 'local:villa-garden-path',
+  realVillaLounger: 'local:villa-lounger',
+  realVillaGazebo: 'local:villa-gazebo',
+  realVillaLiving: 'local:villa-living',
+  realVillaBedroom: 'local:villa-bedroom',
+  realVillaBedroom2: 'local:villa-bedroom-2',
+  realVillaDining: 'local:villa-dining',
+  // Celebrations
   weddingGazebo: '1523438885200-e635ba2c371e',
   weddingBouquet: '1519741497674-611481863552',
   weddingCouple: '1583939003579-730e3918a45a',
@@ -41,18 +54,6 @@ export const photos = {
   farmDuskResort: '1571896349842-33c89424de2d',
   farmLawn: '1522673607200-164d1b6ce486',
   farmGarden: '1585320806297-9794b3e4eeae',
-  // Villa
-  villaWhitePool: '1564013799919-ab600027ffc6',
-  villaModern: '1613490493576-7fde63acd811',
-  villaTerrace: '1600596542815-ffad4c1539a9',
-  villaDusk: '1600585154340-be6161a56a0c',
-  villaPoolWide: '1602343168117-bb8ffe3e2e9f',
-  villaDeck: '1584132967334-10e028bd69f7',
-  villaBedroom: '1582719478250-c89cae4dc85b',
-  villaBedroom2: '1578683010236-d716f9a3f461',
-  villaLiving: '1583847268964-b28dc8f51f92',
-  villaLiving2: '1600210492486-724fe5c67fb0',
-  villaBath: '1507652313519-d4e9174996dd',
 } as const
 
 export type PhotoKey = keyof typeof photos

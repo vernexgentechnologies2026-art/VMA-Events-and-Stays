@@ -135,7 +135,9 @@ function Page({ p }: { p: Property }) {
           <div className="mt-12">
             <Gallery images={p.gallery.map((key) => ({ key, alt: `${p.name} photograph`, aspect: 'landscape' }))} />
           </div>
-          <p className="mt-6 text-center text-xs text-charcoal/50">Placeholder photography — to be replaced with property photographs.</p>
+          {p.gallery.some((k) => !k.startsWith('real')) && (
+            <p className="mt-6 text-center text-xs text-charcoal/50">Placeholder photography — to be replaced with property photographs.</p>
+          )}
         </div>
       </section>
 

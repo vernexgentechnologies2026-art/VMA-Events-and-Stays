@@ -14,7 +14,7 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        image="hallBallroom"
+        image="realHallStage"
         alt="Grand banquet hall with chandeliers"
         eyebrow="Gallery"
         title="A Glimpse of Our Spaces"
