@@ -24,6 +24,17 @@ npm run preview  # preview the production build
 
 > The scripts call `node` directly rather than `.bin` shims, so they work even though the project folder name contains `&` on Windows.
 
+## Deployment (Cloudflare Workers)
+
+The site is served as static assets by Cloudflare Workers (`wrangler.jsonc`).
+
+```bash
+npm run cf:login   # once per machine
+npm run deploy     # build and publish
+```
+
+`VITE_*` variables are read at build time, so set them in `.env` on the machine that runs the deploy.
+
 ## Pages
 
 | Route | Page |

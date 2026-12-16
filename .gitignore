@@ -6,3 +6,7 @@ dist
 
 # Raw client photo originals (optimized copies live in public/photos)
 Asset Photos/
+
+# Wrangler local state
+.wrangler/
+.dev.vars
